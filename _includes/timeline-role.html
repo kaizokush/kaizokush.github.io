@@ -1,0 +1,29 @@
+{% assign r = include.role %}
+<div class="tl">
+  <div class="tl-when">
+    <div class="range">{{ r.dates }}</div>
+    <div class="meta">{{ r.duration }}{% if r.workstyle %} · {{ r.workstyle }}{% endif %}</div>
+  </div>
+  <div class="tl-body{% if r.current %} current{% endif %}">
+    <span class="tl-dot"></span>
+    <h4>{{ r.role }}</h4>
+    <div class="org">{{ r.company }}{% if r.location %} · {{ r.location }}{% endif %}</div>
+    {%- if r.bullets and r.bullets != empty %}
+    <ul>
+      {%- for b in r.bullets %}
+      <li>{{ b }}</li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+    {%- if r.summary %}
+    <p class="summary">{{ r.summary }}</p>
+    {%- endif %}
+    {%- if r.tags and r.tags != empty %}
+    <div class="tags">
+      {%- for t in r.tags -%}
+      <span class="tag tag-neutral">{{ t }}</span>
+      {%- endfor -%}
+    </div>
+    {%- endif %}
+  </div>
+</div>

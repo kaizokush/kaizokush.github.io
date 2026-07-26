@@ -1,0 +1,37 @@
+# `stack` drives the home-page Stack tile chips; `groups` drives the
+# "Skills & tools" column on /work/. Chip style defaults to neutral.
+stack:
+  - name: Ruby on Rails
+    style: accent
+  - name: Ruby
+  - name: Python
+  - name: Flask
+  - name: JavaScript
+  - name: PostgreSQL
+  - name: AWS
+  - name: GCP
+  - name: Docker
+  - name: Airflow
+  - name: RSpec
+  - name: Capybara
+  - name: Git
+  - name: Scrum
+    style: outline
+
+groups:
+  - label: Languages
+    lines:
+      - Ruby · Python · JavaScript
+  - label: Frameworks
+    lines:
+      - Ruby on Rails · Flask · Solidus · WordPress
+  - label: Cloud
+    lines:
+      - AWS — EC2, Lambda, ECS, Batch, Route 53, SES, Lightsail, S3
+      - GCP — Compute Engine, Cloud Run/Jobs, Batch, Cloud Storage
+  - label: Infrastructure
+    lines:
+      - Docker · CI/CD · Airflow · PostgreSQL
+  - label: Testing & process
+    lines:
+      - RSpec · Capybara · Git · REST APIs · Microservices · Scrum

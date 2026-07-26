@@ -1,0 +1,9 @@
+{% assign roles = site.data.experience | where_exp: "item", "item.program != true" %}
+<div class="card elev-sm tile tile-exp">
+  <div class="card-kicker">Experience</div>
+  <div>
+    <div class="count">{{ roles | size }} roles</div>
+    <div class="companies">{% for r in roles %}{{ r.short | default: r.company }}{% unless forloop.last %} · {% endunless %}{% endfor %}</div>
+  </div>
+  <a class="more" href="{{ '/work/' | relative_url }}">Full timeline →</a>
+</div>
