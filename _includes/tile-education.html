@@ -1,0 +1,9 @@
+<div class="card elev-sm tile tile-edu">
+  <div class="card-kicker">Education &amp; programs</div>
+  {%- for e in site.data.education -%}
+  <div class="entry">
+    <div class="name">{{ e.name }}</div>
+    <div class="card-meta">{{ e.org_short | default: e.org }} · {{ e.years }}</div>
+  </div>
+  {%- endfor -%}
+</div>

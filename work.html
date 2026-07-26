@@ -1,0 +1,44 @@
+---
+layout: page
+title: Work
+permalink: /work/
+intro: Backend engineering since 2022, and five years running operations before that.
+---
+<div class="timeline">
+  {% for role in site.data.experience %}{% include timeline-role.html role=role %}{% endfor %}
+</div>
+
+<div class="two worksplit">
+  <div>
+    <h6>Skills &amp; tools</h6>
+    <div class="col-list">
+      {%- for g in site.data.skills.groups %}
+      <div>
+        <div class="lbl">{{ g.label }}</div>
+        {%- for line in g.lines -%}
+        {{ line }}{% unless forloop.last %}<br>{% endunless %}
+        {%- endfor %}
+      </div>
+      {%- endfor %}
+    </div>
+  </div>
+  <div>
+    <h6>Education &amp; programs</h6>
+    <div class="col-list">
+      {%- for e in site.data.education %}
+      <div>
+        <div class="edu-name">{{ e.name }}</div>
+        <div class="edu-org">{{ e.org }} · {{ e.years }}</div>
+      </div>
+      {%- endfor %}
+    </div>
+    <div class="elsewhere">
+      <h6>Elsewhere</h6>
+      <div class="col-links">
+        <a href="mailto:{{ site.data.social.email }}">{{ site.data.social.email }}</a>
+        <a href="https://github.com/{{ site.data.social.github }}">github.com/{{ site.data.social.github }}</a>
+        <a href="https://twitter.com/{{ site.data.social.twitter }}">twitter.com/{{ site.data.social.twitter }}</a>
+      </div>
+    </div>
+  </div>
+</div>

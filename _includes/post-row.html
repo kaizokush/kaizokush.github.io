@@ -1,0 +1,17 @@
+{% assign p = include.post %}
+<div class="postrow">
+  <div class="when">{{ p.date | date: "%b %-d, %Y" | upcase }}<br>{% include read-time.html content=p.content %}</div>
+  <div>
+    <a class="title-link" href="{{ p.url | relative_url }}"><h3>{{ p.title }}</h3></a>
+    <p class="excerpt">{{ p.excerpt | strip_html | normalize_whitespace | truncatewords: 40 }}</p>
+    {%- assign labels = p.tags -%}
+    {%- if labels == empty -%}{%- assign labels = p.categories -%}{%- endif -%}
+    {%- if labels and labels != empty %}
+    <div class="chips">
+      {%- for t in labels -%}
+      <span class="tag tag-outline">{{ t }}</span>
+      {%- endfor -%}
+    </div>
+    {%- endif %}
+  </div>
+</div>

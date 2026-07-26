@@ -1,0 +1,30 @@
+---
+layout: default
+---
+<div class="wrap main">
+  <a class="backlink" href="{{ '/posts/' | relative_url }}">← All posts</a>
+  <div class="post-when">{{ page.date | date: "%b %-d, %Y" }} · {% include read-time.html content=content %}</div>
+  <h1 class="h-hero post-title">{{ page.title }}</h1>
+  {%- assign labels = page.tags -%}
+  {%- if labels == empty -%}{%- assign labels = page.categories -%}{%- endif -%}
+  {%- if labels and labels != empty %}
+  <div class="chips post-chips">
+    {%- for t in labels -%}
+    <span class="tag tag-outline">{{ t }}</span>
+    {%- endfor -%}
+  </div>
+  {%- endif %}
+  <div class="post-body">
+    {{ content }}
+  </div>
+  <div class="post-foot">
+    {%- assign nextpost = page.previous | default: page.next -%}
+    {%- if nextpost %}
+    <div>
+      <div class="kicker">Next</div>
+      <a class="next-link" href="{{ nextpost.url | relative_url }}">{{ nextpost.title }} →</a>
+    </div>
+    {%- endif %}
+    <a class="btn btn-secondary" href="{{ '/posts/' | relative_url }}">All posts</a>
+  </div>
+</div>
