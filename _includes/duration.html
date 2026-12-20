@@ -1,0 +1,20 @@
+{%- comment -%}
+  Months from include.start ("YYYY-MM") to the build date, counting both
+  end months. nav.js recalculates it in the browser so it stays current
+  between builds.
+{%- endcomment -%}
+{%- assign parts = include.start | split: "-" -%}
+{%- assign start_months = parts[0] | plus: 0 | times: 12 | plus: parts[1] -%}
+{%- assign now_year = site.time | date: "%Y" | plus: 0 -%}
+{%- assign now_months = site.time | date: "%-m" | plus: 0 -%}
+{%- assign total = now_year | times: 12 | plus: now_months | minus: start_months | plus: 1 -%}
+{%- assign years = total | divided_by: 12 -%}
+{%- assign months = total | modulo: 12 -%}
+{%- assign out = "" -%}
+{%- if years == 1 -%}{%- assign out = "1 yr" -%}{%- elsif years > 1 -%}{%- assign out = years | append: " yrs" -%}{%- endif -%}
+{%- if months > 0 -%}
+  {%- if out != "" -%}{%- assign out = out | append: " " -%}{%- endif -%}
+  {%- assign out = out | append: months | append: " mo" -%}
+  {%- if months > 1 -%}{%- assign out = out | append: "s" -%}{%- endif -%}
+{%- endif -%}
+{{- out -}}

@@ -2,7 +2,7 @@
 <div class="tl">
   <div class="tl-when">
     <div class="range">{{ r.dates }}</div>
-    <div class="meta">{{ r.duration }}{% if r.workstyle %} · {{ r.workstyle }}{% endif %}</div>
+    <div class="meta">{% if r.current and r.start %}<span data-start="{{ r.start }}">{% include duration.html start=r.start %}</span>{% else %}{{ r.duration }}{% endif %}{% if r.workstyle %} · {{ r.workstyle }}{% endif %}</div>
   </div>
   <div class="tl-body{% if r.current %} current{% endif %}">
     <span class="tl-dot"></span>

@@ -1,14 +1,14 @@
 # The CV, in one place. Ordered newest first; the first entry drives the
-# "Now" tile on the home page. `program: true` keeps an entry out of the
-# "N roles" count.
+# "Currently" line on the home page. A `current` role with a `start`
+# (YYYY-MM) gets its duration counted to today instead of `duration`.
 - role: Senior Software Engineer
   company: TechKraft Inc.
   short: TechKraft
   location: Kathmandu, Bāgmatī, Nepal
   location_short: Kathmandu
-  dates: Dec 2025 — now
+  dates: Dec 2025 – now
   since: December 2025
-  duration: 8 mos
+  start: 2025-12
   workstyle: on-site
   current: true
   tags:
@@ -18,7 +18,7 @@
 - role: Backend Engineer
   company: Angelswing
   short: Angelswing
-  dates: Apr 2023 — Dec 2025
+  dates: Apr 2023 – Dec 2025
   duration: 2 yrs 9 mos
   workstyle: remote
   bullets:
@@ -38,12 +38,12 @@
   company: Gurzu Inc
   short: Gurzu
   location: Nepal
-  dates: Apr 2022 — Feb 2023
+  dates: Apr 2022 – Feb 2023
   duration: 11 mos
   workstyle: hybrid
   bullets:
     - Built a P2P marketplace on top of Solidus, exposing and consuming REST APIs.
-    - Integrated third-party APIs — Instagram Basic Display, MailChimp, WordPress — and improved error handling.
+    - Integrated third-party APIs (Instagram Basic Display, MailChimp, WordPress) and improved error handling.
     - Wrote RSpec and Capybara tests, raising coverage by around 30%.
     - Turned Figma designs into responsive HTML, CSS and JavaScript.
     - Kept project READMEs, production incident reports and Sentry error logging in order; database design; Scrum.
@@ -56,7 +56,7 @@
   company: Secret Shop Pvt. Ltd.
   short: Secret Shop
   location: Kathmandu
-  dates: Jan 2017 — Apr 2022
+  dates: Jan 2017 – Apr 2022
   duration: 5 yrs 4 mos
   bullets:
     - Led a team of 10+ across day-to-day operations and business development.
@@ -71,7 +71,7 @@
 - role: Microsoft Student Partner 2017
   company: Microsoft Innovation Center Nepal
   location: Kathmandu
-  dates: Jul 2016 — Jul 2017
+  dates: Jul 2016 – Jul 2017
   duration: 1 yr 1 mo
   program: true
   summary: "A student technology-leader program: building the Microsoft community on campus and sharing what I was learning with classmates."
