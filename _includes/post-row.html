@@ -1,6 +1,6 @@
 {% assign p = include.post %}
 <div class="postrow">
-  <div class="when">{{ p.date | date: "%b %-d, %Y" | upcase }}<br>{% include read-time.html content=p.content %}</div>
+  <div class="when">{{ p.date | date: "%b %-d, %Y" }}</div>
   <div>
     <a class="title-link" href="{{ p.url | relative_url }}"><h3>{{ p.title }}</h3></a>
     <p class="excerpt">{{ p.excerpt | strip_html | normalize_whitespace | truncatewords: 40 }}</p>

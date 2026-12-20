@@ -3,7 +3,7 @@ layout: default
 ---
 <div class="wrap main">
   <a class="backlink" href="{{ '/posts/' | relative_url }}">← All posts</a>
-  <div class="post-when">{{ page.date | date: "%b %-d, %Y" }} · {% include read-time.html content=content %}</div>
+  <div class="post-when">{{ page.date | date: "%b %-d, %Y" }}</div>
   <h1 class="h-hero post-title">{{ page.title }}</h1>
   {%- assign labels = page.tags -%}
   {%- if labels == empty -%}{%- assign labels = page.categories -%}{%- endif -%}
@@ -17,14 +17,13 @@ layout: default
   <div class="post-body">
     {{ content }}
   </div>
+  {%- assign nextpost = page.previous | default: page.next -%}
+  {%- if nextpost %}
   <div class="post-foot">
-    {%- assign nextpost = page.previous | default: page.next -%}
-    {%- if nextpost %}
     <div>
       <div class="kicker">Next</div>
       <a class="next-link" href="{{ nextpost.url | relative_url }}">{{ nextpost.title }} →</a>
     </div>
-    {%- endif %}
-    <a class="btn btn-secondary" href="{{ '/posts/' | relative_url }}">All posts</a>
   </div>
+  {%- endif %}
 </div>

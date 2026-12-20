@@ -1,17 +1,25 @@
 ---
 layout: default
 ---
-<div class="wrap main">
-  <div class="tiles">
-    {% include tile-hero.html %}
-    {% include tile-now.html %}
-    {% include tile-experience.html %}
-    {% include tile-stack.html %}
-    <div class="halfrow">
-      {% include tile-education.html %}
-      {% include tile-projects.html %}
-    </div>
-    {% include tile-latest-post.html %}
-    {% include tile-contact.html %}
-  </div>
+{% assign now_role = site.data.experience | first %}
+<div class="wrap main home">
+  <h1 class="h-hero">{{ site.title }}</h1>
+  <p class="lede">I'm a backend developer in Kathmandu, Nepal. I work mostly in Ruby on Rails and Python, and I look after the AWS setup the services run on.</p>
+  <p>I've written code full time since 2022. Before that I spent five years as operations manager at Secret Shop, a small company in Kathmandu, where I also built and looked after its WordPress sites.</p>
+
+  <h2>Currently</h2>
+  <p>{{ now_role.role }} at {{ now_role.company }} in {{ now_role.location_short | default: now_role.location }}, since {{ now_role.since }}. <a href="{{ '/work/' | relative_url }}">Full work history</a></p>
+
+  <h2>Writing</h2>
+  <ul class="home-posts">
+    {%- for post in site.posts limit: 3 %}
+    <li><span class="when">{{ post.date | date: "%b %-d, %Y" }}</span><a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
+    {%- endfor %}
+  </ul>
+  {%- if site.posts.size > 3 %}
+  <p><a href="{{ '/posts/' | relative_url }}">All posts</a></p>
+  {%- endif %}
+
+  <h2>Contact</h2>
+  <p>Email is the best way to reach me: <a href="mailto:{{ site.data.social.email }}">{{ site.data.social.email }}</a>. My code is on <a href="https://github.com/{{ site.data.social.github }}">GitHub</a>.</p>
 </div>
