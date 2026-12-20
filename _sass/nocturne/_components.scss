@@ -1,6 +1,4 @@
-/* Nocturne — component classes, vendored verbatim from
-   design/nocturne-styles.css (the subset this theme uses: base elements,
-   .hr, .btn, .card, .tag, .nav, .table, .lighten). */
+/* Base elements and shared components: buttons, tags, nav. */
 
 body {
   background: var(--color-bg);
@@ -93,12 +91,11 @@ figcaption {
 
 /* — tags — */
 .tag {
-  display: inline-flex; align-items: center; font-size: 11px;
-  letter-spacing: 0.02em; padding: 3px 10px;
+  display: inline-flex; align-items: center; font-family: var(--font-mono);
+  font-size: 11px; padding: 3px 8px;
   border-radius: calc(var(--radius-md) * 0.75);
 }
 .tag-accent { background: var(--color-accent-800); color: var(--color-accent-100); }
-.tag-accent-2 { background: var(--color-accent-2-800); color: var(--color-accent-2-100); }
 .tag-neutral { background: var(--color-neutral-800); color: var(--color-neutral-100); }
 .tag-outline { border: 1px solid var(--color-accent); color: var(--color-accent); }
 
