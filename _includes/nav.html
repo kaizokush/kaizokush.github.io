@@ -1,6 +1,6 @@
 <div class="wrap">
   <nav class="nav navtop">
-    <a class="nav-brand" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+    <a class="nav-brand" href="{{ '/' | relative_url }}" aria-label="{{ site.title }}, home"><span class="brand-path" aria-hidden="true">~/</span><span aria-hidden="true">ujjwal</span><span class="brand-cursor" aria-hidden="true"></span></a>
     <button class="burger" type="button" aria-label="Menu" aria-expanded="false">☰</button>
     <div class="navls">
       <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>Home</a>
