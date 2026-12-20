@@ -19,12 +19,12 @@ a:hover { color: var(--color-accent-300); }
   font-family: var(--font-mono); font-weight: 600; font-size: 17px;
   color: var(--color-text);
 }
-.navtop .nav-brand:hover { color: var(--color-text); }
+.navtop .nav-brand:hover { color: var(--color-accent); }
 .brand-path { color: var(--color-accent); }
 .brand-cursor {
   width: 9px; height: 18px; margin-left: 2px;
   background: var(--color-accent);
-  animation: brand-blink 1.1s steps(1) infinite;
+  animation: brand-blink 1.1s steps(1) 4;
 }
 @keyframes brand-blink { 50% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .brand-cursor { animation: none; } }
